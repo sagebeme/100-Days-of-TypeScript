@@ -94,6 +94,32 @@ curl -b org.txt localhost:3066/events/1/sales
 
 For real payments, set `DARAJA_CONSUMER_KEY`, `DARAJA_CONSUMER_SECRET`, `DARAJA_PASSKEY` and `DARAJA_CALLBACK_URL` (`https://<your app>/payments/mpesa/<CALLBACK_TOKEN>`). Deploy it the Day 65 way, with `TICKET_SECRET` and `CALLBACK_TOKEN` set to long random values. **Anyone who gets `TICKET_SECRET` can make tickets**, so it's treated like a password: never in the code, never in logs.
 
+## One program or several?
+
+What you've built is a **monolith**: one program that does everything, here with one database. The other way is **microservices**: several small programs, often each with its own database, that talk to each other over a network. This API is one program, and should stay one.
+
+The reason is `placeOrder`. It checks the seats and saves the order in one transaction, so either both happen or neither does. Now imagine a seats service and an orders service, each with its own database. No simple transaction covers both, and there are new ways to go wrong:
+
+| What the two services do | What goes wrong |
+| --- | --- |
+| Two orders each ask "any seats left?", both hear "1", and both are saved | You've sold the last seat twice |
+| The seats service holds 2 seats, then the orders service crashes before saving | Seats are held for an order that doesn't exist |
+| The orders service asks for seats and gets no answer | Were they held or not? Ask again, and you may hold them twice |
+
+All of these can be fixed, but you'd be writing by hand what the transaction gives you now: holding seats in one step, undoing half-finished orders, and making repeats harmless.
+
+You already depend on one outside service: M-Pesa. Look back at three rows of the "What goes wrong" table: M-Pesa is down, the same callback comes three times, and someone pays after their hold ran out. Split the app, and you need that kind of care between your own programs too. There's also more to deploy, more logs to search when something breaks, and more connections to keep secure.
+
+| Keep one program when | Split a part off when |
+| --- | --- |
+| The team is small, or you're just starting | Several teams keep blocking each other's releases |
+| You're still finding out what the app should do | One part needs far more computers than the rest |
+| Money and records must be saved together or not at all | One part must keep working when another breaks |
+
+**What could be split off here one day?** Check-in at the gate. If a rush for another event's tickets brings the API down, fans with paid tickets are stuck outside. A separate gate program could keep scanning. It could spot a forged code using only `TICKET_SECRET`, but it would need its own up-to-date list of tickets, staff and who's already in, and every gate would have to share that list, or one ticket gets in twice. That's a lot of work, so wait until the problem is real.
+
+**Rule of thumb:** start with one tidy program. Split off a part only when you can name the problem it solves.
+
 ## Going further
 
 - A `GET /me/tickets` route listing every ticket a fan has, across orders.
