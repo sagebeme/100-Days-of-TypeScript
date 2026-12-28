@@ -77,6 +77,8 @@ The routine:
 
 How to write the code itself (what "done" means, errors, tests, commits) is in [How we write code in this course](reference/coding-rules.md). Read it before Day 1.
 
+Thinking of asking an AI for help? Try by yourself first, then read [Learning with AI tools](reference/working-with-ai.md): what to ask, what never to paste, and how to check the answer. You never need a paid tool.
+
 Run one day's tests:
 
 ```bash
@@ -165,6 +167,7 @@ Tick a phase off when its tests pass. Commit your work daily: in three months yo
 ## Reference
 
 - [How we write code in this course](reference/coding-rules.md): the habits every day expects, and the checks to run before you call a day done.
+- [Learning with AI tools](reference/working-with-ai.md): good questions to ask, which tools are free, and how to check what they give you.
 - [HTTP: methods and status codes](reference/http.md): every method, safe or idempotent, `PUT` vs `PATCH`, and the status codes from `1xx` to `5xx`, with an example from the ticketing API for each. Keep it open from Day 43.
 
 ## Getting unstuck

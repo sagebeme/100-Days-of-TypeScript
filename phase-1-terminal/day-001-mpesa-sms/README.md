@@ -43,3 +43,4 @@ npm test -- day-001
 - **The code and "Confirmed." are missing from the result**: when you reassign `message`, the new template string has to start with `${message}`. `let` reassignment replaces the whole value; it doesn't append unless you include the old value in the new one.
 - **The test shows `Ksh 500.00` or `Ksh500`**: compare your spaces with the brief character by character. There's no space between `Ksh` and the amount, and `.00` is plain text after `${amount}`.
 - **Still stuck?** Open `solution/mpesa-sms.ts`, read it once, close it, then write your own version from memory. Copying it in doesn't teach you anything the test couldn't already tell you.
+- **Want to ask an AI?** Ask for a hint, not the answer: [Learning with AI tools](../../reference/working-with-ai.md) has questions that help you learn. You don't need one for this course.
