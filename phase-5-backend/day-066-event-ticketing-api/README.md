@@ -77,7 +77,7 @@ curl -c org.txt -X POST localhost:3066/signup -H 'Content-Type: application/json
   -d '{"email":"wanjiru@example.com","name":"Wanjiru","password":"matatu-sunset-42"}'
 node -e "new (require('node:sqlite').DatabaseSync)('phase-5-backend/day-066-event-ticketing-api/starter/tickets.db').exec(\"UPDATE users SET role='organiser'\")"
 curl -b org.txt -X POST localhost:3066/events -H 'Content-Type: application/json' \
-  -d '{"title":"Jioni Jazz Night","venue":"Uhuru Gardens","startsAt":"2026-12-12T18:00:00+03:00","priceKes":1000,"capacity":500}'
+  -d '{"title":"Jioni Jazz Night","venue":"Uhuru Gardens","startsAt":"2030-12-14T18:00:00+03:00","priceKes":1000,"capacity":500}'
 curl -b org.txt -X POST localhost:3066/events/1/publish
 
 # A fan buys two, and "pays":
