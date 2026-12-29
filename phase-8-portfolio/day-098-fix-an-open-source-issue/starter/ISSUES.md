@@ -1,6 +1,6 @@
 # slugo: open issues
 
-Six open issues, copied from the tracker. Some are bugs. Some aren't.
+Seven open issues, copied from the tracker. Some are bugs. Some aren't.
 
 ---
 
