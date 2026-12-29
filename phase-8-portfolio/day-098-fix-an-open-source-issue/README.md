@@ -4,7 +4,7 @@
 
 ## The brief
 
-You'll use open-source code every day of your career. Today you give some back. The practice is on `slugo`, a small slug library that Tikiti's event URLs depend on. It has its own README, CONTRIBUTING guide, changelog, tests, and six open issues in `ISSUES.md`. Then you do it for real.
+You'll use open-source code every day of your career. Today you give some back. The practice is on `slugo`, a small slug library that Tikiti's event URLs depend on. It has its own README, CONTRIBUTING guide, changelog, tests, and seven open issues in `ISSUES.md`. Then you do it for real.
 
 Most first contributions fail for reasons that have nothing to do with code: the fix changes what already worked, it patches the one example instead of the cause, it has no test, or nobody can tell what it closes. The tests today check for all of those.
 
