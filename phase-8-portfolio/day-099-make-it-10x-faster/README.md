@@ -25,6 +25,23 @@ Real slow code is rarely one bad algorithm. It's reasonable-looking lines doing 
 - **Sorting inside a loop**, when once at the end would do.
 - `array.includes` on a growing array, where a `Set` would do.
 
+## Then ask: is each trick still worth it?
+
+A speed-up is usually a trade: a cache spends memory, a clever loop is harder to read. It was a good trade on the day somebody measured it. Did anybody look again?
+
+In 2025 the game Helldivers 2 took up about 154 GB on a PC. Its makers [stored many files several times](https://steamcommunity.com/games/553850/announcements/detail/543369627969783287) to help old hard disks, because loading might be up to 10 times slower without the copies. That number came from the industry, doubled to be safe. Then they [measured their own game](https://steamcommunity.com/games/553850/announcements/detail/491583942944621372): a few seconds, at worst. The game is now about 23 GB.
+
+When you're past 10x, take your changes out again one at a time, and run `bench.ts` for each. Keep the ones that earn their place. For each one you keep, write a comment: what it costs, what you measured, and when it would stop being true.
+
+**Try it on ours.** Once you've finished, open `solution/report.ts` and find `partsCache`, which remembers the month and hour for each hour of the season. Is it worth its lines? Guess, then take it out and measure.
+
+<details>
+<summary>What we measured</summary>
+
+It stays. With 8,000 orders the report took 20 to 30 ms with the cache, and 88 to 122 ms without. But look at the comment above it: it's only right because Nairobi is a whole number of hours from UTC. If Tikiti starts selling in India (+05:30), it gives wrong hours, and no speed makes up for that. That's why the reason has to stand next to the trick.
+
+</details>
+
 ## Done when
 
 ```bash
